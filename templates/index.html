@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧬 Breast Cancer Detector</title>
+  <style>
+    body {
+      background: #f2f4f7;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      padding: 40px;
+      max-width: 800px;
+      width: 100%;
+      overflow-y: auto;
+      max-height: 90vh;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: 600;
+      display: inline-block;
+      color: #444;
+      margin-top: 15px;
+    }
+    .range {
+      color: #777;
+      font-size: 13px;
+      margin-left: 8px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧬 Breast Cancer Detector</h1>
+    {% if prediction_text %}
+    <div class="result">{{ prediction_text }}</div>
+    {% endif %}
+
+
+
+
+    <form action="/predict" method="POST">
+
+      <!-- Mean features -->
+      <label>Mean Radius <span class="range">(Range: 6–30)</span></label>
+      <input type="number" name="mean_radius" step="0.01" required>
+
+      <label>Mean Texture <span class="range">(Range: 9–40)</span></label>
+      <input type="number" name="mean_texture" step="0.01" required>
+
+      <label>Mean Perimeter <span class="range">(Range: 40–190)</span></label>
+      <input type="number" name="mean_perimeter" step="0.01" required>
+
+      <label>Mean Area <span class="range">(Range: 140–2500)</span></label>
+      <input type="number" name="mean_area" step="0.01" required>
+
+      <label>Mean Smoothness <span class="range">(Range: 0.05–0.16)</span></label>
+      <input type="number" name="mean_smoothness" step="0.001" required>
+
+      <label>Mean Compactness <span class="range">(Range: 0.02–0.35)</span></label>
+      <input type="number" name="mean_compactness" step="0.001" required>
+
+      <label>Mean Concavity <span class="range">(Range: 0.0–0.4)</span></label>
+      <input type="number" name="mean_concavity" step="0.001" required>
+
+      <label>Mean Concave Points <span class="range">(Range: 0.0–0.2)</span></label>
+      <input type="number" name="mean_concave_points" step="0.001" required>
+
+      <label>Mean Symmetry <span class="range">(Range: 0.1–0.3)</span></label>
+      <input type="number" name="mean_symmetry" step="0.001" required>
+
+      <label>Mean Fractal Dimension <span class="range">(Range: 0.04–0.1)</span></label>
+      <input type="number" name="mean_fractal_dimension" step="0.001" required>
+
+      <!-- Error features -->
+      <label>Radius Error <span class="range">(Range: 0.1–3)</span></label>
+      <input type="number" name="radius_error" step="0.001" required>
+
+      <label>Texture Error <span class="range">(Range: 0.3–5)</span></label>
+      <input type="number" name="texture_error" step="0.001" required>
+
+      <label>Perimeter Error <span class="range">(Range: 1–30)</span></label>
+      <input type="number" name="perimeter_error" step="0.001" required>
+
+      <label>Area Error <span class="range">(Range: 6–600)</span></label>
+      <input type="number" name="area_error" step="0.001" required>
+
+      <label>Smoothness Error <span class="range">(Range: 0.001–0.02)</span></label>
+      <input type="number" name="smoothness_error" step="0.001" required>
+
+      <label>Compactness Error <span class="range">(Range: 0.005–0.1)</span></label>
+      <input type="number" name="compactness_error" step="0.001" required>
+
+      <label>Concavity Error <span class="range">(Range: 0.001–0.3)</span></label>
+      <input type="number" name="concavity_error" step="0.001" required>
+
+      <label>Concave Points Error <span class="range">(Range: 0.001–0.1)</span></label>
+      <input type="number" name="concave_points_error" step="0.001" required>
+
+      <label>Symmetry Error <span class="range">(Range: 0.005–0.05)</span></label>
+      <input type="number" name="symmetry_error" step="0.001" required>
+
+      <label>Fractal Dimension Error <span class="range">(Range: 0.001–0.02)</span></label>
+      <input type="number" name="fractal_dimension_error" step="0.001" required>
+
+      <!-- Worst features -->
+      <label>Worst Radius <span class="range">(Range: 7–40)</span></label>
+      <input type="number" name="worst_radius" step="0.001" required>
+
+      <label>Worst Texture <span class="range">(Range: 10–50)</span></label>
+      <input type="number" name="worst_texture" step="0.001" required>
+
+      <button type="submit">Predict</button>
+    </form>
+  </div>
+</body>
+</html>
